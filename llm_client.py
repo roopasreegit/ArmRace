@@ -11,7 +11,7 @@ from groq import Groq
 
 _client: Groq | None = None
 
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "openai/gpt-oss-120b"
 
 
 def get_client() -> Groq:
@@ -27,7 +27,8 @@ def get_client() -> Groq:
     return _client
 
 
-def chat(system_prompt: str, user_prompt: str, max_tokens: int = 300, temperature: float = 0.7) -> str:
+def chat(system_prompt: str, user_prompt: str, max_tokens: int = 300, temperature: float = 0.7,
+         reasoning_effort: str = "low") -> str:
     client = get_client()
     response = client.chat.completions.create(
         model=MODEL,
@@ -37,5 +38,12 @@ def chat(system_prompt: str, user_prompt: str, max_tokens: int = 300, temperatur
         ],
         max_tokens=max_tokens,
         temperature=temperature,
+        reasoning_effort=reasoning_effort,
     )
-    return response.choices[0].message.content.strip()
+    content = response.choices[0].message.content
+    if not content or not content.strip():
+        raise RuntimeError(
+            f"Groq returned empty content (finish_reason={response.choices[0].finish_reason}). "
+            f"Likely max_tokens too low for this model's reasoning overhead — try increasing it."
+        )
+    return content.strip()
