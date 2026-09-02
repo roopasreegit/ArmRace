@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic>=2.0
+numpy
+groq
+gTTS
+razorpay
+python-dotenv
+langgraph

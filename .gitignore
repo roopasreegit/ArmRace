@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+generated_audio/
+synthetic_cases.json
+ground_truth_EVAL_ONLY.json
+*.egg-info/
+.venv/
+venv/
