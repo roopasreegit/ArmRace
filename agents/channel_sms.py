@@ -21,5 +21,5 @@ def draft_sms(case: RecoveryCase, payment_link: str = "[PAYMENT_LINK]") -> Draft
         f"Payment of INR {case.amount_due:.2f} failed ({case.failure_reason.value.replace('_', ' ')}). "
         f"Attempt #{case.contact_count + 1} of 3. Link: {payment_link}"
     )
-    content = chat(SYSTEM_PROMPT, user_prompt, max_tokens=80, temperature=0.6)
+    content = chat(SYSTEM_PROMPT, user_prompt, max_tokens=400, temperature=0.6)
     return DraftedMessage(case_id=case.case_id, channel=Channel.SMS, content=content)

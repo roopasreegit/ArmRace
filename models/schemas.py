@@ -1,11 +1,3 @@
-"""
-ArmRace — core schemas.
-
-These models ARE the guardrails. `contact_count`, `opted_out`, and the
-`Channel` enum are not suggestions to an LLM — they are types the code
-cannot bypass. The Compliance agent reads these fields directly; it does
-not ask an LLM whether a case is compliant.
-"""
 
 from __future__ import annotations
 from datetime import datetime
@@ -53,6 +45,7 @@ class CaseStatus(str, Enum):
 
 class RecoveryCase(BaseModel):
     case_id: str
+    customer_name: str
     customer_id: str
     subscription_id: str
     amount_due: confloat(gt=0)
@@ -93,7 +86,7 @@ class DraftedMessage(BaseModel):
     channel: Channel
     content: str                    # text for email/sms, script text for voice
     audio_path: Optional[str] = None  # populated only for VOICE
-
+    payment_link: Optional[str] = None
 
 class Outcome(BaseModel):
     case_id: str
@@ -112,9 +105,6 @@ class PromiseToPay(BaseModel):
 
 
 class AuditEntry(BaseModel):
-    """One immutable row per case per pipeline pass. This is what the
-    audit-log UI reads, and what proves 'every money action explainable,
-    bounded and gated' to a judge inspecting the repo."""
     case_id: str
     segment: Optional[Segment]
     channel: Optional[Channel]
@@ -124,3 +114,4 @@ class AuditEntry(BaseModel):
     outcome_recovered: Optional[bool] = None
     amount_recovered: float = 0.0
     timestamp: datetime = Field(default_factory=datetime.utcnow)
+    payment_link: Optional[str] = None

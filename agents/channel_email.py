@@ -21,6 +21,7 @@ guilt-tripping language. Do not include a subject line, just the email body."""
 
 def draft_email(case: RecoveryCase, payment_link: str = "[PAYMENT_LINK]") -> DraftedMessage:
     user_prompt = (
+        f"Customer's first name: {case.customer_name}. "
         f"Customer's subscription payment of INR {case.amount_due:.2f} failed. "
         f"Reason: {case.failure_reason.value.replace('_', ' ')}. "
         f"This is contact attempt #{case.contact_count + 1} of 3. "
