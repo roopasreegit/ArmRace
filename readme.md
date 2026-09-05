@@ -15,6 +15,9 @@ Built for Razorpay AI Buildathon 2026 — Track 3: AI Revenue Recovery.
 
 The name, if you were wondering (or not) is a pun (yea I'm gonna explain anyway). In a multi-armed bandit, each option you can try is called an "arm." ArmRace runs a real race between three arms — Email, SMS, and Voice — to see which one actually wins back a failed payment. The system watches the race and bets smarter as it learns.
 
+<img width="1585" height="858" alt="image" src="https://github.com/user-attachments/assets/4f4ddca1-373d-4f98-bb56-219c6f6bb6ef" />
+
+
 ---
 
 ## The problem :0
