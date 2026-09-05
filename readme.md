@@ -44,6 +44,8 @@ Picture a failed payment moving through a pipeline of specialists, left to right
 
 Step 7 is the whole point. The system gets smarter with every single case it processes, live, during one run — not after a quarterly report.
 
+<img width="1412" height="1040" alt="image" src="https://github.com/user-attachments/assets/fd3a3d7d-4d0c-4dbe-9da0-db83bcae825a" />
+
 ---
 
 ## The core idea: a "bandit" that learns which channel wins
