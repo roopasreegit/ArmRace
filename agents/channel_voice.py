@@ -1,18 +1,3 @@
-"""
-Voice channel agent.
-
-Two steps: (1) LLM drafts a short, spoken-style Hinglish script, (2) gTTS
-converts it to an audio file. gTTS needs internet access (it calls Google's
-translate-TTS endpoint) — this WILL fail in a locked-down sandbox with no
-general internet egress, so this agent must be real-call-tested on your own
-machine, same as Email/SMS.
-
-Script is written primarily in Hindi (Devanagari) since gTTS pronounces
-Hindi text far more naturally with lang='hi' than it does romanized
-Hinglish typed in Latin script — a real product would consider a dedicated
-Hinglish TTS model, but for a 3-day build this is a reasonable, honest
-scope cut worth stating explicitly.
-"""
 
 import os
 import uuid

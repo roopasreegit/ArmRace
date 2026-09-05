@@ -1,21 +1,3 @@
-"""
-Strategist agent — the brain of ArmRace.
-
-Implements independent Beta-Bernoulli Thompson Sampling bandits, one per
-Segment, each with 3 arms (Channel.EMAIL / SMS / VOICE).
-
-DESIGN NOTE (say this explicitly in your pitch): this is a legitimate,
-simple form of a contextual bandit — "segment" is the context, and it
-determines which independent arm-set gets queried. It does NOT generalize
-across segments (a high_value_loyal outcome never updates high_value_new's
-beliefs). A production version would extend this to a shared regression
-model (e.g. LinUCB) to generalize across segments with sparse data — that
-extension is a deliberate scope cut for the 3-day build, not an oversight.
-
-The Strategist NEVER reads ground_truth_EVAL_ONLY.json. It only ever sees
-outcomes fed back to it via `update()`, exactly like a real production
-system would.
-"""
 
 import numpy as np
 from models.schemas import Segment, Channel, ChannelSelection

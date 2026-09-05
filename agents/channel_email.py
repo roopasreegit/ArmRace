@@ -1,13 +1,4 @@
-"""
-Email channel agent.
 
-Tone: professional, slightly formal, detail-oriented — email is the
-channel for customers who want documentation and don't mind a bit of
-length. This is deliberately DIFFERENT from the SMS agent's tone (short,
-urgent) and the Voice agent's tone (conversational, spoken) — the whole
-point of the bandit having 3 distinct arms is that the arms actually
-behave differently, not just render on different channels with the same content.
-"""
 
 from llm_client import chat
 from models.schemas import RecoveryCase, DraftedMessage, Channel

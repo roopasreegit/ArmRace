@@ -2,6 +2,7 @@
 from typing import TypedDict, Optional
 import uuid
 from langgraph.graph import StateGraph, END
+import time
 
 from models.schemas import (
     RecoveryCase, Segment, Channel, ChannelSelection,
@@ -51,9 +52,7 @@ def build_graph(strategist: Strategist, max_real_links: int = 5):
         return state["channel_selection"].channel.value  # "email" | "sms" | "voice"
 
     def _get_payment_link(case: RecoveryCase) -> str:
-        """Real Razorpay test-mode link, with a safe fallback. A single
-        rate-limited or network-flaky call must not take down the whole
-        batch — this is what makes sequential real API calls survivable."""
+        time.sleep(1.2)  # avoid Razorpay rate-limit errors when running many cases in a tight loop
         if real_link_count["n"] >= max_real_links:
             return "[PAYMENT_LINK]"  # cap reached, don't even attempt the call
         try:

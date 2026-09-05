@@ -1,15 +1,3 @@
-"""
-Segmenter agent.
-
-Deliberately deterministic, not LLM-based — segmentation here is a lookup
-against two known numeric fields, and an LLM call would add latency and
-cost for zero benefit. This is a design choice worth stating explicitly
-in your pitch: agents that don't need language reasoning shouldn't use it.
-
-Thresholds:
-  - "high value"  : amount_due >= HIGH_VALUE_THRESHOLD
-  - "loyal"       : tenure_months >= LOYAL_THRESHOLD
-"""
 
 from models.schemas import RecoveryCase, Segment
 

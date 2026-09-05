@@ -8,3 +8,5 @@ razorpay
 python-dotenv
 langgraph
 tzdata
+sqlalchemy
+psycopg2-binary

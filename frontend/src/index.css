@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink: #0e1420;
+  --color-panel: #161d2b;
+  --color-border: #232b3d;
+  --color-text: #e7eaf0;
+  --color-muted: #8b93a7;
+
+  --color-recovered: #35d07f;
+  --color-email: #5b8def;
+  --color-sms: #f2b84b;
+  --color-voice: #e85d75;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}

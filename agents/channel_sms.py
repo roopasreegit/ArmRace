@@ -1,10 +1,4 @@
-"""
-SMS channel agent.
 
-Tone: short, direct, urgent — SMS has a character budget and gets read in
-2 seconds on a lock screen. Deliberately terser and more action-oriented
-than the Email agent's tone.
-"""
 
 from llm_client import chat
 from models.schemas import RecoveryCase, DraftedMessage, Channel
